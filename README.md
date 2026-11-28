@@ -6,19 +6,21 @@
 
 The package imports force-plate CSV files from multiple systems, standardises the data into a common format, and guides the analyst through weighing-period selection, countermovement screening, and force-onset identification. It then calculates commonly reported force-time variables and appends the results to a CSV file.
 
-Version 1.0.0 uses manual force-onset identification throughout the analysis workflow. The methodological rationale for this approach and other analytical decisions is described in [`docs/methods.md`](docs/methods.md).
+Force onset can be identified manually by the analyst or automatically using a bodyweight + 3 or 5 SD threshold. Manual identification is the default and the reference method. The methodological rationale for these approaches and other analytical decisions is described in [`docs/methods.md`](docs/methods.md).
 
 ## Status
 
-`imtp-processor` v1.0.0 implements the manual force-onset analysis workflow and is the current stable release.
+`imtp-processor` v1.2.0 implements both the manual force-onset workflow and an opt-in automated branch based on a bodyweight + 3 SD or 5 SD threshold. Every results row records which onset method produced it and the parameters it was based on.
 
-Development is ongoing. Future versions will extend the package with automated force-onset detection methods and other refinements while retaining the core manual analysis workflow.
+Manual force-onset identification remains the reference method and the workflow default. Onset values from the two methods are not interchangeable; see [`docs/methods.md`](docs/methods.md).
 
 ## Features
 
 - **Multi-system force-plate import**. Imports CSV data from PASCO and Hawkin Dynamics systems, with a generic fallback for other CSV layouts.
 - **Analyst-in-the-loop workflow**. Guides the analyst through weighing-period selection, countermovement screening, and force-onset identification before calculating force-time variables.
-- **Manual force-onset identification**. Version 1.0.0 allows the analyst to identify force onset directly from the force-time curve.
+- **Choice of onset method**. Manual force-onset identification (the reference method) is the default. An automated method using a bodyweight + 3 SD or 5 SD threshold is available as an opt-in alternative, chosen once per analysis session.
+- **Onset verification**. In automated mode, the computed onset is plotted on the force-time curve with the threshold before each trial is accepted, so the analyst checks every detection.
+- **Onset-method audit trail**. Each results row records the onset method used, the onset time, the weighing-period start, and the bodyweight statistics behind the threshold.
 - **Countermovement screening**. Screens trials for a countermovement before force onset and alerts the analyst when one is detected.
 - **Sampling-rate independent processing**. Time-based analytical procedures are applied consistently across different sampling frequencies.
 - **Incremental results export**. Completed trials are appended to a results CSV, allowing multiple trials to be processed within the same analysis session.
@@ -59,18 +61,23 @@ The launcher can be copied to another location, such as the Desktop. It remember
 To analyse IMTP trials:
 
 1. Choose an existing results CSV or create a new one.
-2. Select a force-plate CSV file. Multi-run PASCO exports are loaded as separate trials.
-3. Enter the participant, session, and trial identifiers.
-4. Select the start of the weighing period.
-5. Review the countermovement screening result.
-6. Position the red line at force onset and click **Save**.
-7. Review the calculated variables, which are appended to the selected CSV.
+2. Choose the onset method for the session: manual (default), automated (bodyweight + 3 SDs), or automated (bodyweight + 5 SDs). The choice applies to every trial in the session.
+3. Select a force-plate CSV file. Multi-run PASCO exports are loaded as separate trials.
+4. Enter the participant, session, and trial identifiers.
+5. Select the start of the weighing period.
+6. Review the countermovement screening result.
+7. Identify force onset:
+   - **Manual**: position the red line at force onset and click **Save**.
+   - **Automated**: the onset is computed from the threshold and displayed on the force-time curve. Click **Continue** to accept it or **Discard** to skip the trial.
+8. Review the calculated variables, which are appended to the selected CSV.
 
 Repeat the process for additional trials, or cancel the file-selection dialog to finish the analysis session.
 
 ## Outputs
 
-For each analysed trial, `imtp-processor` reports net force at 50, 100, 150, 200, and 250 ms after force onset, together with peak net force. Results are appended to the selected results CSV as one row per trial.
+For each analysed trial, `imtp-processor` reports net force at 50, 100, 150, 200, and 250 ms after force onset, together with peak net force. Results are appended to the selected results CSV as one row per trial. Each row also records the onset method used (manual, bodyweight + 3 SDs, or bodyweight + 5 SDs), the onset time, the weighing-period start, and the bodyweight statistics the threshold was based on.
+
+Results files created by older versions of `imtp-processor` have a different column layout; the software will not append new results to them and will ask you to use a new results file.
 
 Definitions of the reported variables and their calculations are described in [`docs/methods.md`](docs/methods.md).
 
@@ -86,8 +93,7 @@ The methods documentation also provides the methodological rationale and support
 
 ## Acknowledgments
 
-The development of `imtp-processor` was supported by a NSCA Foundation Young
-Investigator Grant.
+The development of `imtp-processor` was supported by a NSCA Foundation Young Investigator Grant.
 
 ## Development
 
