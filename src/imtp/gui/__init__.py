@@ -1,12 +1,12 @@
 """User interaction widgets.
 
 Importing this package configures the matplotlib backend (MacOSX) and
-applies the PySimpleGUI theme, exactly as the original script did at
-import time — so it must be imported before matplotlib.pyplot.
+applies the PySimpleGUI theme at import time, so it must be imported
+before matplotlib.pyplot.
 
 GUI modules only gather analyst decisions; they contain no force
 calculations, no data import and no export logic. (The GUI workflow is
-macOS-only, matching the original script.)
+macOS-only.)
 """
 import matplotlib
 

@@ -99,8 +99,7 @@ def select_onset(data, df1, onset_time):
 
     `data` is the full trial (Time/Fz); `df1` is the force data up to
     peak force, within which the onset must sit. `start_index` is a
-    pandas index label into `df1`. Verbatim from the v1-monolith
-    script's main().
+    pandas index label into `df1`.
     """
     time_values = data.Time.values
     onset_Fz = data["Fz"].iloc[nearest_index(time_values, onset_time)]
@@ -111,8 +110,7 @@ def select_onset(data, df1, onset_time):
 def trim_to_onset(df1, start):
     """Trim `df1` from the onset index and add normalised time (`ntime`).
 
-    Verbatim from the v1-monolith script's main() (force-time curve
-    trimming). Returns a fresh DataFrame indexed from 0 with an added
+    Returns a fresh DataFrame indexed from 0 with an added
     `ntime` column (seconds from onset).
     """
     df2 = df1.truncate(before=start).reset_index()

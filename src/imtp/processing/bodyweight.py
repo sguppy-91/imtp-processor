@@ -11,8 +11,7 @@ def calculate_bodyweight(data, weigh_start, duration_s=WEIGH_WINDOW_S):
     """Estimate bodyweight from a fixed weighing window.
 
     `weigh_start` is the analyst-selected start of the weighing phase in
-    seconds; the nearest sample is used (verbatim from the v1-monolith
-    script's main()).
+    seconds; the nearest sample is used.
 
     Returns a dict with:
       df        force data trimmed from the weighing start onward

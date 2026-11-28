@@ -1,16 +1,14 @@
 """Countermovement screening for the IMTP pull."""
 
 # Force dip below bodyweight (N) that flags a countermovement.
-# Preserves the original script's Weight - 50 N threshold exactly.
 DEFAULT_THRESHOLD_N = 50
 
 
 def up_to_peak(df):
     """Force data truncated at the sample of peak force.
 
-    Verbatim from the v1-monolith script's main(): the countermovement
-    screen and the manual onset search both operate on the segment up
-    to peak force.
+    The countermovement screen and the manual onset search both
+    operate on the segment up to peak force.
     """
     Fzmax = df.Fz.idxmax()
     return df.truncate(after=Fzmax)

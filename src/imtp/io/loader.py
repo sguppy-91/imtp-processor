@@ -62,7 +62,7 @@ def load_trial(csv_file):
 
     Metadata (participant/session) is left empty for the workflow layer
     to fill in; trial defaults to the run number for multi-run PASCO
-    exports (preserving the original script's default).
+    exports.
     """
     return [IMTPTrial(data=data, system=system,
                       trial=default_trial_label(system))

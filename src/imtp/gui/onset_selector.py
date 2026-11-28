@@ -5,8 +5,7 @@ from matplotlib.widgets import Button
 
 
 def select_onset_time(data, wsd_neg3, wsd_pos3):
-    """Show the force curve with a draggable onset line (GUI verbatim
-    from the v1-monolith script's main()).
+    """Show the force curve with a draggable onset line.
 
     Drag the red line (or click anywhere) to move it; the Save button
     confirms; closing the window also works. Returns the chosen onset

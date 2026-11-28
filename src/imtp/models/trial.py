@@ -7,8 +7,7 @@ import pandas as pd
 def default_trial_label(system):
     """Trial label an import suggests (e.g. '2' for 'PASCO Run #2').
 
-    Preserves the original script's default for the trial-number entry:
-    the run number for multi-run PASCO exports, empty for single-trial
+    The run number for multi-run PASCO exports; empty for single-trial
     systems (Hawkin Dynamics, generic fallback).
     """
     return system.split('Run #')[-1] if 'Run #' in system else ''

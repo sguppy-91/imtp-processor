@@ -7,10 +7,9 @@ def enter_metadata(trial, last_participant='', last_session=''):
 
     Fills trial.participant/session/trial from analyst input. Returns
     (last_participant, last_session, entered): the remember-last values
-    updated as far as the dialogs got (matching the original script —
-    cancelling at the session dialog still keeps the just-entered
-    participant as the next default), and whether all three dialogs
-    were completed.
+    updated as far as the dialogs got (cancelling at the session dialog
+    still keeps the just-entered participant as the next default), and
+    whether all three dialogs were completed.
     """
     participant = sg.popup_get_text('Enter participant code (e.g. P001)',
                                     title='Participant',

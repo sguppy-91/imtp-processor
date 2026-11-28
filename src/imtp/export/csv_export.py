@@ -47,9 +47,8 @@ class SchemaMismatchError(Exception):
 def results_frame(trial, results, audit=None):
     """Build the one-row results DataFrame in the export schema.
 
-    Verbatim from the v1-monolith script's main() (force-variable
-    DataFrame build and 1-decimal rounding), taking its values from an
-    IMTPTrial's metadata and an IMTPResults. With an `audit` AuditRecord
+    Values are taken from an IMTPTrial's metadata and an IMTPResults,
+    rounded to one decimal. With an `audit` AuditRecord
     the six audit columns are appended after the original ones (schema
     v2, what the workflow writes); without one the frame keeps the
     original v1 columns exactly (kept for the golden-master harness).
@@ -84,8 +83,8 @@ def results_frame(trial, results, audit=None):
 def append_csv(results_file, results):
     """Append a results DataFrame to the results CSV.
 
-    Verbatim from the v1-monolith script's main(): the header row is
-    written only when the file does not yet exist or is empty. Schema
+    The header row is written only when the file does not yet exist or
+    is empty. Schema
     guard: if the existing header differs from the outgoing frame's
     columns, nothing is appended and SchemaMismatchError is raised —
     v1 and v2 rows are never mixed silently in one file.
