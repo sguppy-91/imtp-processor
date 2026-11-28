@@ -17,7 +17,10 @@ import PySimpleGUI as sg  # noqa: E402
 sg.theme('DarkTeal6')
 
 from .participant_dialog import enter_metadata  # noqa: E402
+from .mode_selector import select_onset_mode  # noqa: E402
 from .onset_selector import select_onset_time  # noqa: E402
+from .onset_verifier import confirm_onset  # noqa: E402
 from .weighing_selector import select_weighing_start  # noqa: E402
 
-__all__ = ["enter_metadata", "select_onset_time", "select_weighing_start"]
+__all__ = ["confirm_onset", "enter_metadata", "select_onset_mode",
+           "select_onset_time", "select_weighing_start"]
