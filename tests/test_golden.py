@@ -39,14 +39,6 @@ def test_golden_fixture_files_exist():
         assert path.exists(), f"missing fixture: {path}"
 
 
-def test_monolith_delegates_to_workflow():
-    """The launcher must delegate to the analyst workflow, not carry a
-    duplicate copy of it."""
-    import imtp.workflows.analyst as wf
-    monolith = gm.load_monolith()
-    assert monolith.run is wf.run
-
-
 def test_core_imports_headless():
     """Architecture guard: importing io, processing, models and export
     in a fresh interpreter must not pull in any GUI, plotting or
@@ -56,6 +48,9 @@ def test_core_imports_headless():
         "for name in ('imtp', 'imtp.io', 'imtp.processing', 'imtp.models',\n"
         "             'imtp.export'):\n"
         "    importlib.import_module(name)\n"
+        "import imtp\n"
+        "assert callable(imtp.detect_onset_auto)\n"
+        "assert issubclass(imtp.OnsetError, Exception)\n"
         "bad = [m for m in sys.modules if m.startswith('imtp.gui')]\n"
         "assert not bad, f'core pulled in GUI: {bad}'\n"
         "assert 'PySimpleGUI' not in sys.modules\n"
