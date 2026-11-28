@@ -7,8 +7,8 @@ time to sample indices and trim the force-time curve from it.
 
 An opt-in automated branch is also provided: `detect_onset_auto`
 identifies onset as the first sustained crossing of a bodyweight-plus-
-noise threshold (BW + n SDs; Dos'Santos et al., 2017; Chavda et al.,
-2020). It is never a silent replacement for the manual reference
+noise threshold (BW + n SDs; Guppy et al., 2024; Dos'Santos et al.,
+2017). It is never a silent replacement for the manual reference
 method; the workflow records which method produced each exported row.
 """
 
@@ -34,7 +34,7 @@ def detect_onset_auto(df, weight, stddev, sd_multiplier=5, persist_s=DEFAULT_PER
     al., 2024). `df` is force data trimmed from the weighing start (the
     ``df`` from calculate_bodyweight). The threshold is derived from the
     weighing window, ``weight + sd_multiplier * stddev`` — computed from
-    `stddev` directly so both 3 SD (Chavda et al., 2020) and 5 SD
+    `stddev` directly so both 3 SD (Guppy et al., 2024) and 5 SD
     (Dos'Santos et al., 2017) are supported.
 
     Search region: from the end of the weighing window (first sample
