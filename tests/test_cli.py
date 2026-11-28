@@ -19,7 +19,7 @@ def test_version_flag(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["--version"])
     assert exc.value.code == 0
-    assert "imtp-gui 1.1.0" in capsys.readouterr().out
+    assert "imtp-gui 1.2.0" in capsys.readouterr().out
 
 
 def test_help_flag(capsys):
@@ -59,4 +59,4 @@ def test_installed_entry_point_version():
     result = subprocess.run(["imtp-gui", "--version"],
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
-    assert "imtp-gui 1.1.0" in result.stdout
+    assert "imtp-gui 1.2.0" in result.stdout
