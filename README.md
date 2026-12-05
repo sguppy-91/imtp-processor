@@ -97,6 +97,6 @@ The development of `imtp-processor` was supported by a NSCA Foundation Young Inv
 
 ## Development
 
-Generative AI tools (Z.ai's GLM 5.3, hosted by Mistral AI and Mistral Large 4, Mistral AI) are used during the development of 'imtp-processor'. AI assistance includes iterative planning, code generation and refinement, test development, debugging, and documentation. I specify the analytical methods, make the methdological decisions, and design the overall software architecture. AI-generated code is critically reviewed, tested, and revised before incorporation into the analysis workflow. 
+I use generative AI during the development of this software, specifically Z.ai's GLM 5 model family (hosted by Mistral AI, France) and Mistral AI's Large 4. These tools are used for iterative planning, code generation and refinement, test development, debugging, and documentation. I specify the analytical methods, make the methodological decisions, and design the overall software architecture. AI-generated code is critically reviewed, tested, and revised before incorporation into the analysis workflow. 
 
 I retain responsibility for the scientific methods implemented within the software and the correctness of their implementation.
