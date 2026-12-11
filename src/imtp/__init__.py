@@ -25,7 +25,7 @@ from .processing.metrics import calculate_force_metrics
 from .processing.onset import (OnsetError, detect_onset_auto,
                                select_onset, trim_to_onset)
 
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 
 __all__ = [
     "IMTPResults",
