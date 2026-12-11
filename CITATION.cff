@@ -11,6 +11,7 @@ authors:
 repository-code: 'https://github.com/sguppy-91/imtp-processor'
 license: MIT
 date-released: '2026-12-11'
+doi: 10.5281/zenodo.25086838
 references:
   - type: article
     title: >-

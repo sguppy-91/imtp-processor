@@ -1,5 +1,7 @@
 # imtp-processor
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25086838.svg)](https://doi.org/10.5281/zenodo.25086838)
+
 ## Overview
 
 `imtp-processor` is a Python package for analysing isometric mid-thigh pull (IMTP) force-time data using an analyst-in-the-loop workflow.
